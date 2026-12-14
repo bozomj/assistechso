@@ -6,31 +6,35 @@ import Link from 'next/link';
 
 export default function Contato() {
   return (
-    <section
-      id='contato'
-      className='flex flex-col justify-center items-start p-8 font-bold  bg-gray-900 text-gray-100 w-full'
-    >
-      <h2 className='text-4xl py-2'>
-        <span className='text-orange-600'>Fale</span> com a gente
-      </h2>
-      <p className='py-4 '>
-        Entre em contato, respoderemos o mais breve possível.
-      </p>
-      <div className='flex  gap-4  md:max-w-[58rem]  w-full text-[1.3rem]'>
+    <section id='contato' className='contact-section'>
+      <div className='contact-copy'>
+        <span className='eyebrow'>VAMOS CONVERSAR</span>
+        <h2>
+          Fale com <span>a gente.</span>
+        </h2>
+        <p>Entre em contato pelos nossos canais. Estamos prontos para ajudar.</p>
+      </div>
+      <div className='contact-links'>
         <Link
-          href={'https://instagram.com/assistechso'}
+          href='https://instagram.com/assistechso'
           target='_blank'
-          className=' hover:text-pink-800'
+          rel='noreferrer'
+          className='contact-link'
+          aria-label='Instagram da Assistech.so'
         >
-          <FontAwesomeIcon icon={faInstagram} size='xl' />
+          <FontAwesomeIcon icon={faInstagram} />
+          <span>Instagram</span>
+          <span aria-hidden='true'>↗</span>
         </Link>
-
         <Link
-          href={'https://wa.me/5534997668902?text=[Assistechso]'}
+          href='https://wa.me/5534997668902?text=[Assistechso]'
           target='_blank'
-          className='  hover:text-green-400'
+          rel='noreferrer'
+          className='contact-link'
         >
-          <FontAwesomeIcon icon={faWhatsapp} size='xl' /> (34) 99766-8902
+          <FontAwesomeIcon icon={faWhatsapp} />
+          <span>(34) 99766-8902</span>
+          <span aria-hidden='true'>↗</span>
         </Link>
       </div>
     </section>

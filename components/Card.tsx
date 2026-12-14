@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import React from 'react';
 
 interface CardProps {
@@ -9,15 +10,19 @@ interface CardProps {
 
 const Card: React.FC<CardProps> = ({ image, legend, valor, alt }) => {
   return (
-    <div className='flex flex-1 items-center flex-col bg-gray-50 p-2 rounded-2xl md:min-w-[18rem] '>
-      <img
+    <article className='product-card'>
+      <Image
         src={image}
         alt={alt || legend}
-        className=' object-contain h-[14rem]'
+        width={640}
+        height={420}
+        className='product-image'
       />
-      <legend className='font-bold'>{legend}</legend>
-      {valor ?? ''}
-    </div>
+      <div className='product-details'>
+        <h3>{legend}</h3>
+        {valor != null && <span className='product-price'>{valor}</span>}
+      </div>
+    </article>
   );
 };
 
